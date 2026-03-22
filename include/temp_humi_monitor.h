@@ -9,6 +9,8 @@
 
 #define DHT20_DELAY 5000
 
+extern DHT20 dht20;
+
 void temp_humi_monitor(void *pvParameters);
 
 #endif
