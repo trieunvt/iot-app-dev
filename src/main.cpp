@@ -1,10 +1,12 @@
 #include <Arduino.h>
 
 #include "led_blinky.h"
+#include "neo_blinky.h"
 
 void setup() {
   Serial.begin(115200);
-  xTaskCreate(led_blinky, "Task 1: LED Blinky", 2048, NULL, 2, NULL);
+  // xTaskCreate(led_blinky, "Task 1: LED Blinky", 2048, NULL, 2, NULL);
+  xTaskCreate(neo_blinky, "Task 2: RGB Blinky", 2048, NULL, 2, NULL);
 }
 
 void loop() {}
