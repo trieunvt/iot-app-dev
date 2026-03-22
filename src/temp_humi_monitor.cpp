@@ -21,11 +21,11 @@ void temp_humi_monitor(void *pvParameters){
         if (isnan(temperature) || isnan(humidity)) {
             Serial.println("[ERROR] Failed to read from the DHT20 sensor!");
             temperature = humidity = -1;
-            strip.setPixelColor(0, strip.Color(255, 0, 0));
-            strip.show();
+            // strip.setPixelColor(0, strip.Color(255, 0, 0));
+            // strip.show();
         } else {
-            strip.setPixelColor(0, strip.Color(0, 255, 0));
-            strip.show();
+            // strip.setPixelColor(0, strip.Color(0, 255, 0));
+            // strip.show();
         }
 
         // Update shared variables for temperature and humidity data

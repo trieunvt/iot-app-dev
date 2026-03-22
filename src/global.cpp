@@ -1,8 +1,12 @@
 #include "global.h"
 
-static float glob_temperature = 0;
-static float glob_humidity = 0;
+float glob_temperature = 0;
+float glob_humidity = 0;
+String WIFI_SSID;
+String WIFI_PASS;
+boolean isWifiConnected = false;
 SemaphoreHandle_t xSemaphoreTempHumi = xSemaphoreCreateBinary();
+SemaphoreHandle_t xBinarySemaphoreInternet = xSemaphoreCreateBinary();
 
 namespace {
 struct TempHumiSemaphoreInitializer {
