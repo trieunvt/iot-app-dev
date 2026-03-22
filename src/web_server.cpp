@@ -125,6 +125,11 @@ String mainPage() {
          String(humidity) + R"rawliteral(</span> %
       </div>
 
+      <div class="sensor">
+        🔍 Trạng thái dữ liệu: <span id="anomaly">)rawliteral" +
+         anomaly_status + R"rawliteral(</span>
+      </div>
+
       <div>
         <button onclick='toggleLED(1)'>💡 LED1: <span id="l1">)rawliteral" +
          led1 + R"rawliteral(</span></button>
@@ -151,6 +156,7 @@ String mainPage() {
           .then(d=>{
             document.getElementById('temp').innerText=d.temp;
             document.getElementById('hum').innerText=d.hum;
+            document.getElementById('anomaly').innerText=d.anomaly;
           });
       },3000);
     </script>
@@ -308,7 +314,7 @@ void handleToggle() {
 void handleSensors() {
   float t = glob_temperature;
   float h = glob_humidity;
-  String json = "{\"temp\":" + String(t) + ",\"hum\":" + String(h) + "}";
+  String json = "{\"temp\":" + String(t) + ",\"hum\":" + String(h) + ",\"anomaly\":\"" + anomaly_status + "\"}";
   configServer.send(200, "application/json", json);
 }
 

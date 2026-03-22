@@ -10,6 +10,7 @@ extern String WIFI_PASS;
 extern boolean isWifiConnected;
 extern SemaphoreHandle_t xSemaphoreTempHumi;
 extern SemaphoreHandle_t xBinarySemaphoreInternet;
+extern String anomaly_status;
 
 void setTempHumi(float temperature, float humidity);
 void getTempHumi(float &temperature, float &humidity);

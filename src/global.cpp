@@ -7,6 +7,7 @@ String WIFI_PASS;
 boolean isWifiConnected = false;
 SemaphoreHandle_t xSemaphoreTempHumi = xSemaphoreCreateBinary();
 SemaphoreHandle_t xBinarySemaphoreInternet = xSemaphoreCreateBinary();
+String anomaly_status = "Bình thường";
 
 namespace {
 struct TempHumiSemaphoreInitializer {
